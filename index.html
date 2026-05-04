@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCA – Suplementos Alimenticios en Bovinos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde:     #1a4a2e;
+    --verde-mid: #2d7a4f;
+    --verde-claro: #4caf7d;
+    --crema:     #f5f0e8;
+    --crema-dark:#e8e0cc;
+    --cafe:      #6b4423;
+    --dorado:    #c9a84c;
+    --blanco:    #ffffff;
+    --gris:      #555;
+    --rojo-sig:  #b5261e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--crema);
+    color: #1a1a1a;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ===== PORTADA ===== */
+  .portada {
+    background: var(--verde);
+    color: var(--crema);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .portada::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.03) 40px,
+      rgba(255,255,255,0.03) 80px
+    );
+  }
+  .portada-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dorado);
+    border: 1px solid var(--dorado);
+    padding: 6px 18px;
+    margin-bottom: 30px;
+  }
+  .portada h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 56px);
+    font-weight: 900;
+    line-height: 1.15;
+    max-width: 900px;
+    margin-bottom: 24px;
+    color: var(--crema);
+  }
+  .portada h1 span { color: var(--dorado); }
+  .portada p {
+    font-size: 16px;
+    color: rgba(245,240,232,0.7);
+    max-width: 600px;
+    margin-bottom: 40px;
+  }
+  .portada-meta {
+    display: flex; gap: 40px; flex-wrap: wrap; justify-content: center;
+  }
+  .portada-meta div {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  .portada-meta div span {
+    display: block;
+    color: var(--dorado);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  /* ===== SECCIONES ===== */
+  .seccion {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 70px 40px;
+    border-bottom: 1px solid var(--crema-dark);
+  }
+
+  .seccion-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--verde-mid);
+    margin-bottom: 10px;
+  }
+
+  .seccion h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 38px);
+    font-weight: 700;
+    color: var(--verde);
+    margin-bottom: 30px;
+    border-left: 5px solid var(--dorado);
+    padding-left: 18px;
+  }
+
+  .seccion h3 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cafe);
+    margin: 28px 0 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ===== TABLAS ===== */
+  .tabla-wrap { overflow-x: auto; margin: 20px 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+  }
+  thead tr {
+    background: var(--verde);
+    color: var(--crema);
+  }
+  thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  tbody tr:nth-child(even) { background: var(--crema-dark); }
+  tbody tr:nth-child(odd)  { background: var(--blanco); }
+  tbody td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--crema-dark);
+  }
+  tbody tr:hover { background: rgba(76,175,125,0.1); }
+
+  .sig { color: var(--rojo-sig); font-weight: 700; }
+  .sig3 { color: #7b1fa2; font-weight: 700; }
+
+  /* ===== IMAGEN PLACEHOLDER ===== */
+  .img-placeholder {
+    width: 100%;
+    min-height: 340px;
+    background: linear-gradient(135deg, var(--crema-dark) 0%, #ddd5c0 100%);
+    border: 2px dashed var(--dorado);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+    color: var(--cafe);
+    text-align: center;
+    padding: 30px;
+  }
+  .img-placeholder .ico { font-size: 48px; margin-bottom: 12px; opacity: .5; }
+  .img-placeholder .etiqueta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--verde-mid);
+    margin-bottom: 6px;
+  }
+  .img-placeholder .desc {
+    font-size: 13px;
+    color: var(--gris);
+    max-width: 400px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+  @media(max-width: 700px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .seccion { padding: 50px 20px; }
+  }
+
+  /* ===== PILLS / BADGES ===== */
+  .pill {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 2px;
+  }
+  .pill-verde { background: #d4edda; color: var(--verde); }
+  .pill-rojo  { background: #fde8e8; color: var(--rojo-sig); }
+  .pill-cafe  { background: #f3e5d0; color: var(--cafe); }
+  .pill-dorado{ background: #fdf3d0; color: #7a5a00; }
+
+  /* ===== ALERT BOXES ===== */
+  .box {
+    padding: 18px 22px;
+    border-radius: 4px;
+    margin: 14px 0;
+    font-size: 14px;
+    border-left: 4px solid;
+  }
+  .box-verde { background: #e8f5ee; border-color: var(--verde-mid); }
+  .box-dorado{ background: #fdf8ea; border-color: var(--dorado); }
+  .box-rojo  { background: #fdf0ef; border-color: var(--rojo-sig); }
+  .box strong { font-weight: 700; }
+
+  /* ===== GRUPOS LETRAS ===== */
+  .grupo-tabla table { font-size: 14px; }
+  .letter-a { background: #d4edda; color: #155724; font-weight: 700; padding: 2px 8px; border-radius: 3px; }
+  .letter-b { background: #d1ecf1; color: #0c5460; font-weight: 700; padding: 2px 8px; border-radius: 3px; }
+  .letter-c { background: #fff3cd; color: #856404; font-weight: 700; padding: 2px 8px; border-radius: 3px; }
+  .letter-d { background: #f8d7da; color: #721c24; font-weight: 700; padding: 2px 8px; border-radius: 3px; }
+
+  /* ===== SEPARADOR ===== */
+  .sep {
+    width: 80px; height: 4px;
+    background: linear-gradient(90deg, var(--dorado), var(--verde-claro));
+    margin: 18px 0;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--verde);
+    color: rgba(245,240,232,0.6);
+    text-align: center;
+    padding: 30px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  footer strong { color: var(--dorado); }
+
+  /* ===== NAVEGACIÓN lateral ===== */
+  .nav-lateral {
+    position: fixed; right: 18px; top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 8px;
+    z-index: 999;
+  }
+  .nav-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--crema-dark);
+    border: 2px solid var(--verde-mid);
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .nav-dot:hover { background: var(--dorado); }
+
+  @media(max-width: 900px){ .nav-lateral { display: none; } }
+
+  .integrantes{
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  }
+
+  .integrante-card{
+    background: rgba(255,255,255,0.08);
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    width: 220px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s ease;
+  }
+
+  .integrante-card:hover{
+    transform: translateY(-5px);
+  }
+
+  .integrante-card img{
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid white;
+    margin-bottom: 15px;
+  }
+
+  .integrante-card h3{
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .integrante-card p{
+    margin-top: 6px;
+    font-size: 14px;
+    color: #dcdcdc;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV LATERAL -->
+<nav class="nav-lateral">
+  <div class="nav-dot" title="Portada" onclick="document.getElementById('portada').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="nav-dot" title="Diseño" onclick="document.getElementById('diseno').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="nav-dot" title="Descriptiva" onclick="document.getElementById('descriptiva').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="nav-dot" title="Boxplots" onclick="document.getElementById('boxplots').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="nav-dot" title="ANVA" onclick="document.getElementById('anva').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="nav-dot" title="Supuestos" onclick="document.getElementById('supuestos').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="nav-dot" title="Comparaciones" onclick="document.getElementById('comparaciones').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="nav-dot" title="Medias IC" onclick="document.getElementById('medias').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="nav-dot" title="Conclusiones" onclick="document.getElementById('conclusiones').scrollIntoView({behavior:'smooth'})"></div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     PORTADA
+═══════════════════════════════════════════ -->
+<section class="portada" id="portada">
+  <div class="portada-badge">Diseño Completamente Aleatorizado · DCA</div>
+
+  <h1>
+    Evaluación de <span>Suplementos Alimenticios</span> 
+    de Origen Natural en Bovinos
+  </h1>
+
+  <p>
+    Análisis estadístico completo de variables productivas y 
+    morfométricas bajo un modelo de un solo factor con cinco 
+    tratamientos y diez repeticiones.
+  </p>
+
+  <div class="portada-meta">
+    <div><span>OJO</span>Data simulada</div>
+    <div><span>Tratamientos</span>5 suplementos</div>
+    <div><span>Repeticiones</span>10 por trat.</div>
+    <div><span>U. Experimentales</span>50 animales</div>
+    <div><span>Variables respuesta</span>5 variables</div>
+    <div><span>Fecha</span>2026-05-04</div>
+  </div>
+
+  <!-- INTEGRANTES -->
+  <div class="integrantes">
+    
+    <div class="integrante-card">
+      <img src="img/joaquin.jpeg" alt="Joaquin Reynoso" />
+      <h3>REYNOSO QUILCA</h3>
+      <p>JOAQUIN ALEJANDRO</p>
+    </div>
+
+    <div class="integrante-card">
+      <img src="img/andree.jpeg" alt="Andree Chili" />
+      <h3>CHILI LIMA</h3>
+      <p>ANDRE'E ALESSANDRO</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     DISEÑO EXPERIMENTAL
+═══════════════════════════════════════════ -->
+
+<section class="seccion" id="diseno">
+
+  <div class="seccion-label">Sección 01</div>
+
+  <h2>Diseño Experimental</h2>
+
+  <div class="sep"></div>
+
+  <!-- DESCRIPCIÓN GENERAL -->
+  <div class="box box-verde">
+    <strong>Problema de investigación:</strong><br><br>
+
+    Se evaluó el efecto de diferentes suplementos alimenticios 
+    de origen natural sobre el desempeño productivo de bovinos, 
+    comparando un grupo Control sin suplementación frente a 
+    cuatro tratamientos alternativos bajo un Diseño 
+    Completamente Aleatorizado (DCA).
+  </div>
+
+  <!-- INFORMACIÓN DEL DISEÑO -->
+  <div class="grid-2">
+
+    <div>
+      <h3>Características del Diseño</h3>
+
+      <div class="tabla-wrap">
+        <table>
+          <tbody>
+            <tr>
+              <th>Tipo de diseño</th>
+              <td>Diseño Completamente Aleatorizado (DCA)</td>
+            </tr>
+
+            <tr>
+              <th>Tipo de estudio</th>
+              <td>Experimental</td>
+            </tr>
+
+            <tr>
+              <th>Factor evaluado</th>
+              <td>Tipo de suplemento alimenticio</td>
+            </tr>
+
+            <tr>
+              <th>Número de tratamientos</th>
+              <td>5 tratamientos</td>
+            </tr>
+
+            <tr>
+              <th>Repeticiones</th>
+              <td>10 animales por tratamiento</td>
+            </tr>
+
+            <tr>
+              <th>Total de unidades experimentales</th>
+              <td>50 animales</td>
+            </tr>
+
+            <tr>
+              <th>Tipo de control</th>
+              <td>T1 – Control sin suplemento</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <h3>Unidad Experimental</h3>
+
+      <div class="box box-dorado">
+        Cada animal individual representó una unidad 
+        experimental y recibió únicamente uno de los 
+        tratamientos evaluados durante el experimento.
+      </div>
+
+      <h3 style="margin-top:20px;">Modelo Experimental</h3>
+
+      <div class="box">
+        <strong>Modelo estadístico:</strong><br><br>
+
+        Y<sub>ij</sub> = μ + τ<sub>i</sub> + ε<sub>ij</sub>
+
+        <br><br>
+
+        Donde:
+
+        <br>• μ = media general
+
+        <br>• τ<sub>i</sub> = efecto del tratamiento
+
+        <br>• ε<sub>ij</sub> = error experimental
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FACTOR Y TRATAMIENTOS -->
+  <h3 style="margin-top:30px;">Factor y Tratamientos</h3>
+
+  <div class="tabla-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Suplemento</th>
+          <th>Descripción</th>
+          <th>n</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>T1</td>
+          <td>Control</td>
+          <td>Sin suplementación alimenticia</td>
+          <td>10</td>
+        </tr>
+
+        <tr>
+          <td>T2</td>
+          <td>Harina de Lombriz</td>
+          <td>Suplemento proteico de origen animal</td>
+          <td>10</td>
+        </tr>
+
+        <tr>
+          <td>T3</td>
+          <td>Moringa</td>
+          <td>Suplemento vegetal rico en nutrientes</td>
+          <td>10</td>
+        </tr>
+
+        <tr>
+          <td>T4</td>
+          <td>Soya Fermentada</td>
+          <td>Suplemento fermentado de alta digestibilidad</td>
+          <td>10</td>
+        </tr>
+
+        <tr>
+          <td>T5</td>
+          <td>Algas Minerales</td>
+          <td>Suplemento mineral de origen marino</td>
+          <td>10</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- VARIABLES RESPUESTA -->
+  <h3 style="margin-top:30px;">Variables Respuesta</h3>
+
+  <div class="tabla-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Variable</th>
+          <th>Unidad</th>
+          <th>Descripción</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Ganancia de Peso</td>
+          <td>kg</td>
+          <td>Incremento de peso corporal durante el experimento</td>
+        </tr>
+
+        <tr>
+          <td>Consumo de Alimento</td>
+          <td>kg/día</td>
+          <td>Cantidad promedio de alimento consumido</td>
+        </tr>
+
+        <tr>
+          <td>Conversión Alimenticia</td>
+          <td>Índice</td>
+          <td>Relación entre alimento consumido y peso ganado</td>
+        </tr>
+
+        <tr>
+          <td>Altura a la Cruz</td>
+          <td>cm</td>
+          <td>Medida del crecimiento estructural del animal</td>
+        </tr>
+
+        <tr>
+          <td>Perímetro Torácico</td>
+          <td>cm</td>
+          <td>Indicador de desarrollo corporal y muscular</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════
+     ESTADÍSTICA DESCRIPTIVA
+═══════════════════════════════════════════ -->
+<section class="seccion" id="descriptiva">
+  <div class="seccion-label">Sección 02</div>
+  <h2>Estadística Descriptiva por Tratamiento</h2>
+  <div class="sep"></div>
+
+  <!-- GANANCIA DE PESO -->
+  <h3>Ganancia de Peso (kg)</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Trat</th><th>Suplemento</th><th>N</th><th>Media</th><th>SD</th><th>SE</th><th>IC 95%</th></tr></thead>
+      <tbody>
+        <tr><td>T1</td><td>Control</td><td>10</td><td>5.505</td><td>0.830</td><td>0.262</td><td>± 0.594</td></tr>
+        <tr><td>T2</td><td>H.Lombriz</td><td>10</td><td>7.113</td><td>0.806</td><td>0.255</td><td>± 0.577</td></tr>
+        <tr><td>T3</td><td>Moringa</td><td>10</td><td>8.935</td><td>0.929</td><td>0.294</td><td>± 0.664</td></tr>
+        <tr><td>T4</td><td>Soya Ferm.</td><td>10</td><td><strong>9.550</strong></td><td>0.849</td><td>0.268</td><td>± 0.607</td></tr>
+        <tr><td>T5</td><td>Algas Min.</td><td>10</td><td>8.147</td><td>0.803</td><td>0.254</td><td>± 0.575</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>Ganancia de Peso (kg)</strong><br><br>
+
+  El tratamiento T4 presentó la mayor ganancia de peso, 
+  seguido por T3, evidenciando un mejor desempeño de los 
+  suplementos frente al grupo Control.
+
+  <br><br>
+
+  El tratamiento T1 obtuvo el menor incremento de peso, 
+  confirmando el efecto positivo de la suplementación 
+  sobre el crecimiento de los bovinos.
+</p>
+  </div>
+
+  <!-- CONSUMO DE ALIMENTO -->
+  <h3>Consumo de Alimento (kg/día)</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Trat</th><th>Suplemento</th><th>N</th><th>Media</th><th>SD</th><th>SE</th><th>IC 95%</th></tr></thead>
+      <tbody>
+        <tr><td>T1</td><td>Control</td><td>10</td><td>8.456</td><td>0.354</td><td>0.112</td><td>± 0.253</td></tr>
+        <tr><td>T2</td><td>H.Lombriz</td><td>10</td><td>9.298</td><td>0.622</td><td>0.197</td><td>± 0.445</td></tr>
+        <tr><td>T3</td><td>Moringa</td><td>10</td><td>10.023</td><td>0.419</td><td>0.132</td><td>± 0.300</td></tr>
+        <tr><td>T4</td><td>Soya Ferm.</td><td>10</td><td><strong>10.285</strong></td><td>0.693</td><td>0.219</td><td>± 0.496</td></tr>
+        <tr><td>T5</td><td>Algas Min.</td><td>10</td><td>9.335</td><td>0.408</td><td>0.129</td><td>± 0.292</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>Consumo de Alimento (kg/día)</strong><br><br>
+
+  Los animales suplementados consumieron más alimento 
+  en comparación con el tratamiento Control.
+
+  <br><br>
+
+  El tratamiento T4 registró el mayor consumo, indicando 
+  una mejor aceptación y aprovechamiento de la dieta.
+</p>
+  </div>
+
+  <!-- CONVERSIÓN ALIMENTICIA -->
+  <h3>Conversión Alimenticia (índice)</h3>
+  <div class="box box-dorado"><strong>Nota:</strong> En conversión alimenticia, el valor <em>menor</em> indica mayor eficiencia.</div>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Trat</th><th>Suplemento</th><th>N</th><th>Media</th><th>SD</th><th>SE</th><th>IC 95%</th></tr></thead>
+      <tbody>
+        <tr><td>T1</td><td>Control</td><td>10</td><td>2.705</td><td>0.0924</td><td>0.0292</td><td>± 0.0661</td></tr>
+        <tr><td>T2</td><td>H.Lombriz</td><td>10</td><td>2.344</td><td>0.0529</td><td>0.0167</td><td>± 0.0378</td></tr>
+        <tr><td>T3</td><td>Moringa</td><td>10</td><td>2.218</td><td>0.0921</td><td>0.0291</td><td>± 0.0659</td></tr>
+        <tr><td>T4</td><td>Soya Ferm.</td><td>10</td><td><strong>2.134</strong></td><td>0.148</td><td>0.0467</td><td>± 0.106</td></tr>
+        <tr><td>T5</td><td>Algas Min.</td><td>10</td><td>2.395</td><td>0.129</td><td>0.0409</td><td>± 0.0925</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>Conversión Alimenticia (Índice)</strong><br><br>
+
+  Los tratamientos T3 y T4 mostraron la mejor eficiencia 
+  alimenticia, ya que necesitaron menos alimento para 
+  producir ganancia de peso.
+
+  <br><br>
+
+  El grupo Control presentó el menor rendimiento en el 
+  aprovechamiento del alimento.
+</p>
+  </div>
+
+  <!-- ALTURA A LA CRUZ -->
+  <h3>Altura a la Cruz (cm)</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Trat</th><th>Suplemento</th><th>N</th><th>Media</th><th>SD</th><th>SE</th><th>IC 95%</th></tr></thead>
+      <tbody>
+        <tr><td>T1</td><td>Control</td><td>10</td><td>108.17</td><td>2.63</td><td>0.832</td><td>± 1.88</td></tr>
+        <tr><td>T2</td><td>H.Lombriz</td><td>10</td><td>111.94</td><td>2.04</td><td>0.646</td><td>± 1.46</td></tr>
+        <tr><td>T3</td><td>Moringa</td><td>10</td><td>115.45</td><td>2.57</td><td>0.812</td><td>± 1.84</td></tr>
+        <tr><td>T4</td><td>Soya Ferm.</td><td>10</td><td><strong>118.44</strong></td><td>3.44</td><td>1.09</td><td>± 2.46</td></tr>
+        <tr><td>T5</td><td>Algas Min.</td><td>10</td><td>111.77</td><td>1.61</td><td>0.511</td><td>± 1.15</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>Altura a la Cruz (cm)</strong><br><br>
+
+  Los tratamientos suplementados favorecieron un mayor 
+  crecimiento corporal respecto al grupo Control.
+
+  <br><br>
+
+  El tratamiento T4 alcanzó la mayor altura, reflejando 
+  un mejor desarrollo estructural en los bovinos.
+</p>
+  </div>
+
+  <!-- PERÍMETRO TORÁCICO -->
+  <h3>Perímetro Torácico (cm)</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Trat</th><th>Suplemento</th><th>N</th><th>Media</th><th>SD</th><th>SE</th><th>IC 95%</th></tr></thead>
+      <tbody>
+        <tr><td>T1</td><td>Control</td><td>10</td><td>151.84</td><td>2.52</td><td>0.796</td><td>± 1.80</td></tr>
+        <tr><td>T2</td><td>H.Lombriz</td><td>10</td><td>156.95</td><td>3.72</td><td>1.18</td><td>± 2.66</td></tr>
+        <tr><td>T3</td><td>Moringa</td><td>10</td><td>162.09</td><td>2.55</td><td>0.808</td><td>± 1.83</td></tr>
+        <tr><td>T4</td><td>Soya Ferm.</td><td>10</td><td><strong>169.39</strong></td><td>5.26</td><td>1.66</td><td>± 3.77</td></tr>
+        <tr><td>T5</td><td>Algas Min.</td><td>10</td><td>161.55</td><td>4.15</td><td>1.31</td><td>± 2.97</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>Perímetro Torácico (cm)</strong><br><br>
+
+  Los animales suplementados presentaron un mayor 
+  desarrollo torácico en comparación con el grupo Control.
+
+  <br><br>
+
+  El tratamiento T4 mostró los valores más altos, 
+  indicando una mejor condición corporal y desarrollo físico.
+</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     BOXPLOTS
+═══════════════════════════════════════════ -->
+<section class="seccion" id="boxplots">
+  <div class="seccion-label">Sección 03</div>
+  <h2>Diagramas de Cajas por Variable</h2>
+  <div class="sep"></div>
+  <p style="color:var(--gris); margin-bottom:24px;">Los boxplots permiten visualizar la distribución, dispersión y posibles valores atípicos de cada variable por tratamiento.</p>
+
+  <div class="grid-2">
+    <div>
+      <div class="img-placeholder">
+        <img 
+          src="img/gananciap.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 90%; border-radius: 12px;"
+        >
+         </div>
+      </div>
+    <div>
+      <div class="img-placeholder">
+        <img 
+          src="img/consumoalim.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 90%; border-radius: 12px;"
+        >
+        </div>
+      </div>
+    <div>
+      <div class="img-placeholder">
+        <img 
+          src="img/conversionalim.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 90%; border-radius: 12px;"
+        >
+        </div>
+      </div>
+    <div>
+      <div class="img-placeholder">
+        <img 
+          src="img/alturaalacruz.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 90%; border-radius: 12px;"
+        >
+        </div>
+      </div>
+  </div>
+  <div>
+    <div class="img-placeholder">
+      <img 
+          src="img/perimetrotora.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 40%; border-radius: 12px;"
+        >
+      </div>
+      <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+        <strong>Interpretación General de Resultados</strong><br><br>
+
+        <strong>Se observa que:</strong>
+
+        <br>• El tratamiento T4 (Soya Fermentada) presentó el mejor 
+        desempeño en todas las variables evaluadas, registrando la 
+        mayor ganancia de peso (~9.5 kg), mayor consumo de alimento 
+        (~10.5 kg/d), mejor conversión alimenticia (~2.1 IC), mayor 
+        altura a la cruz (~119 cm) y mayor perímetro torácico 
+        (~169 cm).
+
+        <br>• Las cajas compactas observadas en T4 indican una alta 
+        consistencia entre repeticiones, reflejando estabilidad 
+        en la respuesta productiva del tratamiento.
+
+        <br>• El tratamiento T3 (Moringa) se posicionó como la segunda 
+        mejor alternativa, mostrando valores cercanos a T4 y una 
+        adecuada homogeneidad en las variables analizadas.
+
+        <br>• El tratamiento T1 (Control) obtuvo los resultados más 
+        bajos en todas las variables, además de presentar mayor 
+        dispersión y presencia de valores atípicos, confirmando 
+        el efecto positivo de la suplementación alimenticia.
+
+        <br>• Los tratamientos T2 y T5 mostraron rendimientos 
+        intermedios, sin destacar claramente sobre los demás 
+        tratamientos evaluados.
+      </p>
+     </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ANVA / ANOVA
+═══════════════════════════════════════════ -->
+<section class="seccion" id="anva">
+  <div class="seccion-label">Sección 04</div>
+  <h2>Análisis de Varianza (ANVA – DCA)</h2>
+  <div class="sep"></div>
+
+  <!-- 4.1 Ganancia de Peso -->
+  <h3>4.1 · Ganancia de Peso (kg)</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Fuente</th><th>Df</th><th>Sum Sq</th><th>Mean Sq</th><th>F value</th><th>Pr(&gt;F)</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Trat</td><td>4</td><td>101.976</td><td>25.4941</td><td>35.742</td><td>1.942e-13</td><td class="sig3">***</td></tr>
+        <tr><td>Residuals</td><td>45</td><td>32.097</td><td>0.7133</td><td>—</td><td>—</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin-top:10px">Regresión sin intercepto – Medias por tratamiento e IC 95%</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Trat</th><th>Estimado</th><th>Std. Error</th><th>t value</th><th>Pr(&gt;|t|)</th><th>IC 2.5%</th><th>IC 97.5%</th></tr></thead>
+      <tbody>
+        <tr><td>T1</td><td>5.5050</td><td>0.2671</td><td>20.61</td><td>&lt;2e-16 ***</td><td>4.967</td><td>6.043</td></tr>
+        <tr><td>T2</td><td>7.1130</td><td>0.2671</td><td>26.63</td><td>&lt;2e-16 ***</td><td>6.575</td><td>7.651</td></tr>
+        <tr><td>T3</td><td>8.9350</td><td>0.2671</td><td>33.45</td><td>&lt;2e-16 ***</td><td>8.397</td><td>9.473</td></tr>
+        <tr><td>T4</td><td>9.5500</td><td>0.2671</td><td>35.76</td><td>&lt;2e-16 ***</td><td>9.012</td><td>10.088</td></tr>
+        <tr><td>T5</td><td>8.1470</td><td>0.2671</td><td>30.50</td><td>&lt;2e-16 ***</td><td>7.609</td><td>8.685</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="box box-verde"><strong>R² = 0.990 · R² ajustado = 0.989 · RSE = 0.8446 · F = 892.5 (p &lt; 2.2e-16)</strong></div>
+<p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>ANOVA – Ganancia de Peso (kg)</strong><br><br>
+
+  El análisis de varianza reveló diferencias altamente 
+  significativas entre tratamientos 
+  (F = 35.74; p = 1.94e-13).
+
+  <br><br>
+
+  <strong>Resultados principales:</strong>
+
+  <br>• El tratamiento T4 (Soya Fermentada) presentó la mayor 
+  media de ganancia de peso con aproximadamente 9.55 kg.
+
+  <br>• El tratamiento T3 (Moringa) ocupó el segundo lugar 
+  con una media cercana a 8.94 kg.
+
+  <br>• El tratamiento T1 (Control) registró la menor 
+  ganancia de peso con 5.51 kg.
+
+  <br><br>
+
+  <strong>Conclusión:</strong>
+
+  <br>El modelo explicó el 98.9% de la variación total 
+  (R² ajustado = 0.989), evidenciando un fuerte efecto 
+  de los tratamientos sobre la ganancia de peso.
+</p>
+  <!-- 4.2 Consumo -->
+  <h3>4.2 · Consumo de Alimento (kg/día)</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Fuente</th><th>Df</th><th>Sum Sq</th><th>Mean Sq</th><th>F value</th><th>Pr(&gt;F)</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Trat</td><td>4</td><td>20.456</td><td>5.114</td><td>19.157</td><td>2.919e-09</td><td class="sig3">***</td></tr>
+        <tr><td>Residuals</td><td>45</td><td>12.013</td><td>0.267</td><td>—</td><td>—</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Trat</th><th>Estimado</th><th>Std. Error</th><th>t value</th><th>Pr(&gt;|t|)</th><th>IC 2.5%</th><th>IC 97.5%</th></tr></thead>
+      <tbody>
+        <tr><td>T1</td><td>8.4560</td><td>0.1634</td><td>51.75</td><td>&lt;2e-16 ***</td><td>8.127</td><td>8.785</td></tr>
+        <tr><td>T2</td><td>9.2980</td><td>0.1634</td><td>56.91</td><td>&lt;2e-16 ***</td><td>8.969</td><td>9.627</td></tr>
+        <tr><td>T3</td><td>10.0230</td><td>0.1634</td><td>61.34</td><td>&lt;2e-16 ***</td><td>9.694</td><td>10.352</td></tr>
+        <tr><td>T4</td><td>10.2850</td><td>0.1634</td><td>62.95</td><td>&lt;2e-16 ***</td><td>9.956</td><td>10.614</td></tr>
+        <tr><td>T5</td><td>9.3350</td><td>0.1634</td><td>57.13</td><td>&lt;2e-16 ***</td><td>9.006</td><td>9.664</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="box box-verde"><strong>R² = 0.9973 · R² ajustado = 0.9971 · RSE = 0.5167 · F = 3381 (p &lt; 2.2e-16)</strong></div>
+<p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>ANOVA – Consumo de Alimento (kg/d)</strong><br><br>
+
+  El análisis de varianza mostró diferencias 
+  estadísticamente significativas entre tratamientos 
+  (F = 19.16; p = 2.92e-09).
+
+  <br><br>
+
+  <strong>Resultados principales:</strong>
+
+  <br>• El tratamiento T4 presentó el mayor consumo 
+  de alimento con aproximadamente 10.29 kg/d.
+
+  <br>• El tratamiento T3 registró un consumo cercano 
+  a 10.02 kg/d.
+
+  <br>• El tratamiento T1 mostró el menor consumo 
+  con 8.46 kg/d.
+
+  <br><br>
+
+  <strong>Conclusión:</strong>
+
+  <br>El alto valor de R² ajustado (0.997) indica que 
+  el tratamiento explica prácticamente toda la variación 
+  observada en el consumo de alimento.
+</p>
+  <!-- 4.3 Conversión -->
+  <h3>4.3 · Conversión Alimenticia</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Fuente</th><th>Df</th><th>Sum Sq</th><th>Mean Sq</th><th>F value</th><th>Pr(&gt;F)</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Trat</td><td>4</td><td>1.91748</td><td>0.47937</td><td>41.12</td><td>1.749e-14</td><td class="sig3">***</td></tr>
+        <tr><td>Residuals</td><td>45</td><td>0.52461</td><td>0.01166</td><td>—</td><td>—</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Trat</th><th>Estimado</th><th>Std. Error</th><th>t value</th><th>Pr(&gt;|t|)</th><th>IC 2.5%</th><th>IC 97.5%</th></tr></thead>
+      <tbody>
+        <tr><td>T1</td><td>2.70510</td><td>0.03414</td><td>79.23</td><td>&lt;2e-16 ***</td><td>2.636</td><td>2.774</td></tr>
+        <tr><td>T2</td><td>2.34390</td><td>0.03414</td><td>68.65</td><td>&lt;2e-16 ***</td><td>2.275</td><td>2.413</td></tr>
+        <tr><td>T3</td><td>2.21760</td><td>0.03414</td><td>64.95</td><td>&lt;2e-16 ***</td><td>2.149</td><td>2.286</td></tr>
+        <tr><td>T4</td><td>2.13440</td><td>0.03414</td><td>62.51</td><td>&lt;2e-16 ***</td><td>2.066</td><td>2.203</td></tr>
+        <tr><td>T5</td><td>2.39500</td><td>0.03414</td><td>70.14</td><td>&lt;2e-16 ***</td><td>2.326</td><td>2.464</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="box box-verde"><strong>R² = 0.9981 · R² ajustado = 0.9979 · RSE = 0.108 · F = 4807 (p &lt; 2.2e-16)</strong></div>
+<p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>ANOVA – Conversión Alimenticia (IC)</strong><br><br>
+
+  El análisis de varianza detectó diferencias altamente 
+  significativas entre tratamientos 
+  (F = 41.12; p = 1.75e-14).
+
+  <br><br>
+
+  <strong>Resultados principales:</strong>
+
+  <br>• Recordando que valores menores indican mayor 
+  eficiencia, el tratamiento T4 obtuvo la mejor 
+  conversión alimenticia con un índice de 2.134.
+
+  <br>• El tratamiento T3 presentó un valor cercano 
+  a 2.218, posicionándose como la segunda mejor alternativa.
+
+  <br>• El tratamiento T1 registró la peor eficiencia 
+  alimenticia con un índice de 2.705.
+
+  <br><br>
+
+  <strong>Conclusión:</strong>
+
+  <br>Los resultados confirman que la suplementación 
+  mejora significativamente el aprovechamiento del alimento 
+  en los bovinos evaluados.
+</p>
+  <!-- 4.4 Altura Cruz -->
+  <h3>4.4 · Altura a la Cruz (cm)</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Fuente</th><th>Df</th><th>Sum Sq</th><th>Mean Sq</th><th>F value</th><th>Pr(&gt;F)</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Trat</td><td>4</td><td>614.43</td><td>153.607</td><td>23.882</td><td>1.215e-10</td><td class="sig3">***</td></tr>
+        <tr><td>Residuals</td><td>45</td><td>289.43</td><td>6.432</td><td>—</td><td>—</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Trat</th><th>Estimado</th><th>Std. Error</th><th>t value</th><th>Pr(&gt;|t|)</th><th>IC 2.5%</th><th>IC 97.5%</th></tr></thead>
+      <tbody>
+        <tr><td>T1</td><td>108.170</td><td>0.802</td><td>134.9</td><td>&lt;2e-16 ***</td><td>106.555</td><td>109.785</td></tr>
+        <tr><td>T2</td><td>111.940</td><td>0.802</td><td>139.6</td><td>&lt;2e-16 ***</td><td>110.325</td><td>113.555</td></tr>
+        <tr><td>T3</td><td>115.450</td><td>0.802</td><td>144.0</td><td>&lt;2e-16 ***</td><td>113.835</td><td>117.065</td></tr>
+        <tr><td>T4</td><td>118.440</td><td>0.802</td><td>147.7</td><td>&lt;2e-16 ***</td><td>116.825</td><td>120.055</td></tr>
+        <tr><td>T5</td><td>111.770</td><td>0.802</td><td>139.4</td><td>&lt;2e-16 ***</td><td>110.155</td><td>113.385</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="box box-verde"><strong>R² = 0.9995 · R² ajustado = 0.9995 · RSE = 2.536 · F = 19930 (p &lt; 2.2e-16)</strong></div>
+<p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>ANOVA – Altura a la Cruz (cm)</strong><br><br>
+
+  El análisis de varianza evidenció diferencias 
+  significativas entre tratamientos 
+  (F = 23.88; p = 1.22e-10).
+
+  <br><br>
+
+  <strong>Resultados principales:</strong>
+
+  <br>• El tratamiento T4 alcanzó la mayor altura 
+  a la cruz con aproximadamente 118.4 cm.
+
+  <br>• El tratamiento T3 ocupó el segundo lugar 
+  con una media cercana a 115.5 cm.
+
+  <br>• El tratamiento T1 presentó la menor altura 
+  con 108.2 cm.
+
+  <br><br>
+
+  <strong>Conclusión:</strong>
+
+  <br>El modelo mostró un ajuste sobresaliente 
+  (R² ajustado = 0.9995), evidenciando que la 
+  suplementación influye directamente en el 
+  desarrollo estructural del animal.
+</p>
+  <!-- 4.5 Perímetro Torácico -->
+  <h3>4.5 · Perímetro Torácico (cm)</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Fuente</th><th>Df</th><th>Sum Sq</th><th>Mean Sq</th><th>F value</th><th>Pr(&gt;F)</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Trat</td><td>4</td><td>1701.68</td><td>425.42</td><td>29.69</td><td>4.131e-12</td><td class="sig3">***</td></tr>
+        <tr><td>Residuals</td><td>45</td><td>644.79</td><td>14.33</td><td>—</td><td>—</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Trat</th><th>Estimado</th><th>Std. Error</th><th>t value</th><th>Pr(&gt;|t|)</th><th>IC 2.5%</th><th>IC 97.5%</th></tr></thead>
+      <tbody>
+        <tr><td>T1</td><td>151.840</td><td>1.197</td><td>126.8</td><td>&lt;2e-16 ***</td><td>149.429</td><td>154.251</td></tr>
+        <tr><td>T2</td><td>156.950</td><td>1.197</td><td>131.1</td><td>&lt;2e-16 ***</td><td>154.539</td><td>159.361</td></tr>
+        <tr><td>T3</td><td>162.090</td><td>1.197</td><td>135.4</td><td>&lt;2e-16 ***</td><td>159.679</td><td>164.501</td></tr>
+        <tr><td>T4</td><td>169.390</td><td>1.197</td><td>141.5</td><td>&lt;2e-16 ***</td><td>166.979</td><td>171.801</td></tr>
+        <tr><td>T5</td><td>161.550</td><td>1.197</td><td>135.0</td><td>&lt;2e-16 ***</td><td>159.139</td><td>163.961</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="box box-verde"><strong>R² = 0.9995 · R² ajustado = 0.9994 · RSE = 3.785 · F = 17970 (p &lt; 2.2e-16)</strong></div>
+  <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>ANOVA – Perímetro Torácico (cm)</strong><br><br>
+
+  El análisis de varianza detectó diferencias 
+  altamente significativas entre tratamientos 
+  (F = 29.69; p = 4.13e-12).
+
+  <br><br>
+
+  <strong>Resultados principales:</strong>
+
+  <br>• El tratamiento T4 registró el mayor perímetro 
+  torácico con aproximadamente 169.4 cm.
+
+  <br>• Los tratamientos T3 y T5 presentaron valores 
+  cercanos de 162.1 cm y 161.6 cm, respectivamente.
+
+  <br>• El tratamiento T1 obtuvo el menor valor 
+  con 151.8 cm.
+
+  <br><br>
+
+  <strong>Conclusión:</strong>
+
+  <br>Con un R² ajustado de 0.9994, el modelo confirma 
+  que la suplementación tiene un efecto marcado sobre 
+  el desarrollo corporal del animal.
+</p>
+</section>
+
+<!-- ══════════════════════════════════════════
+     VERIFICACIÓN DE SUPUESTOS
+═══════════════════════════════════════════ -->
+<section class="seccion" id="supuestos">
+  <div class="seccion-label">Sección 05</div>
+  <h2>Verificación de Supuestos del Modelo</h2>
+  <div class="sep"></div>
+  <p style="color:var(--gris); margin-bottom:20px;">Supuestos verificados sobre los residuales del modelo de Ganancia de Peso (mod_gp). El mismo procedimiento aplica para cada variable.</p>
+
+  <!-- NORMALIDAD -->
+  <h3>5.1 – 5.2 · Normalidad: Histograma y QQ-plot</h3>
+  <div class="grid-2">
+    <div>
+      <div class="img-placeholder">
+        <img 
+          src="img/histograma.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 110%; border-radius: 12px;"
+        >
+      </div>
+      <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+        <strong>Histograma de Residuales</strong><br><br>
+
+        El histograma muestra la distribución de los residuales del modelo, 
+        con la curva normal superpuesta como referencia.
+        
+        <br><br>
+
+        <strong>Se observa que:</strong>
+
+        <br>• La distribución está levemente sesgada hacia la izquierda 
+        (cola más larga en valores negativos).
+
+        <br>• La mayor concentración de residuales se agrupa alrededor de 0, 
+        lo cual es deseable.
+
+        <br>• Existen más observaciones en el rango (-2 a -0.5) de lo que 
+        una distribución normal perfecta esperaría.
+
+        <br>• La barra en el intervalo de 0 a 0.5 supera ligeramente la 
+        curva teórica normal.
+      </p>
+      </div>
+    <div>
+      <div class="img-placeholder">
+        <img 
+          src="img/qqplot.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 110%; border-radius: 12px;"
+        >
+      </div>
+      <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+        <strong>Q-Q Normal de Residuales</strong><br><br>
+
+        El gráfico Q-Q compara los cuantiles de los residuales observados 
+        contra los cuantiles teóricos de una distribución normal perfecta 
+        representada por la línea azul.
+        
+        <br><br>
+
+        <strong>Se observa que:</strong>
+
+        <br>• En la zona central (cuantiles entre -1 y +1), los puntos 
+        siguen la línea de referencia con un buen ajuste.
+
+        <br>• En la cola izquierda (cuantiles menores a -1), los puntos 
+        se desvían notoriamente por debajo de la línea, especialmente 
+        los 3 o 4 puntos más extremos.
+
+        <br>• En la cola derecha (cuantiles mayores a +1), existe una 
+        ligera separación hacia arriba, aunque mucho más moderada que 
+        en la cola izquierda.
+      </p>
+      </div>
+  </div>
+
+  <!-- PRUEBAS NORMALIDAD -->
+  <h3>5.3 · Pruebas estadísticas de Normalidad</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Prueba</th><th>Estadístico</th><th>p-valor</th><th>Conclusión</th></tr></thead>
+      <tbody>
+        <tr><td>Shapiro-Wilk</td><td>W = 0.96481</td><td>0.1414</td><td><span class="pill pill-verde"> No se rechaza H₀</span></td></tr>
+        <tr><td>Cramér-von Mises</td><td>W = 0.083559</td><td>0.1818</td><td><span class="pill pill-verde"> No se rechaza H₀</span></td></tr>
+        <tr><td>Anderson-Darling</td><td>A = 0.51243</td><td>0.1857</td><td><span class="pill pill-verde"> No se rechaza H₀</span></td></tr>
+        <tr><td>Kolmogorov-Smirnov (Lilliefors)</td><td>D = 0.086893</td><td>0.4529</td><td><span class="pill pill-verde"> No se rechaza H₀</span></td></tr>
+        <tr><td>Shapiro-Francia</td><td>W = 0.96795</td><td>0.1662</td><td><span class="pill pill-verde"> No se rechaza H₀</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="box box-verde"><strong>Conclusión normalidad:</strong> Todos los p-valores son &gt; 0.05. No existe evidencia estadística para rechazar la normalidad de los residuales. El supuesto se cumple.</div>
+<p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>Verificación de Supuestos del Modelo</strong><br><br>
+
+  <strong>Prueba de Shapiro-Wilk:</strong>
+
+  <br>• p = 0.1414 &gt; 0.05
+
+  <br>• Los residuales presentan distribución normal, 
+  por lo que se cumple el supuesto de normalidad.
+
+  <br><br>
+
+  <!-- HOMOCEDASTICIDAD -->
+  <h3>5.4 · Homogeneidad de Varianzas: Gráficos</h3>
+  <div class="grid-2">
+    <div>
+      <div class="img-placeholder">
+        <img 
+          src="img/residualesva.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 110%; border-radius: 12px;"
+        >
+      </div>
+      <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+        <strong>Residuales vs Valores Ajustados</strong><br><br>
+
+        En el gráfico de residuales vs. valores ajustados se observa que los errores
+        se distribuyen de manera aleatoria alrededor de cero y mantienen una dispersión
+        relativamente constante a lo largo de todos los niveles de los valores ajustados,
+        sin evidenciar un patrón sistemático ni forma de embudo. Aunque existen algunos 
+        valores atípicos, estos no afectan la tendencia general. Por lo tanto, se puede 
+        concluir que se cumple el supuesto de homogeneidad de varianzas (homocedasticidad) 
+        en el modelo.
+        
+        <br><br>
+
+        <strong>Se observa que:</strong>
+
+        <br>• Los puntos se dispersan alrededor de la línea roja (y = 0) 
+        en todos los grupos de valores ajustados.
+
+        <br>• La dispersión vertical es relativamente similar en los cinco 
+        grupos correspondientes a los tratamientos evaluados.
+
+        <br>• Existen algunos puntos alejados (aproximadamente en -2.0 y 1.2), 
+        aunque no forman un patrón sistemático.
+
+        <br>• No se aprecia un patrón en forma de embudo, por lo que no se 
+        evidencia un ensanchamiento o estrechamiento progresivo de la varianza.
+      </p>
+      </div>
+    <div>
+      <div class="img-placeholder">
+       <img 
+          src="img/residualest.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 110%; border-radius: 12px;"
+        >
+      </div>
+      <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+        <strong>Interpretación: Residuales por Tratamiento</strong><br><br>
+
+        en general, los errores se distribuyen de manera centrada alrededor de cero y 
+        con una dispersión similar entre los distintos tratamientos, lo que sugiere 
+        homogeneidad de varianzas. Aunque se observan algunos valores atípicos y una 
+        ligera asimetría en el tratamiento T2, estos no evidencian un patrón sistemático 
+        ni diferencias marcadas en la variabilidad. En conjunto, se puede concluir que el 
+        supuesto de homocedasticidad se cumple razonablemente en el modelo.
+        
+        <br><br>
+
+        <strong>Se observa que:</strong>
+
+        <br>• Las medianas de todos los tratamientos se encuentran 
+        cercanas a cero.
+
+        <br>• Los tamaños de las cajas (IQR) son similares entre los 
+        tratamientos, sugiriendo varianzas comparables.
+
+        <br>• El tratamiento T2 presenta su mediana ligeramente desplazada 
+        hacia valores negativos (~ -0.15), siendo el más asimétrico.
+
+        <br>• El tratamiento T3 muestra el outlier más extremo (~ -2.3), 
+        alejado del resto de observaciones de su grupo.
+
+        <br>• El tratamiento T1 presenta dos outliers inferiores 
+        (~ -1.2 y ~ -1.8) y un outlier superior (~ 1.2).
+      </p>
+      </div>
+  </div>
+
+  <h3>5.5 · Pruebas estadísticas de Homogeneidad</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Prueba</th><th>Estadístico</th><th>Df</th><th>p-valor</th><th>Conclusión</th></tr></thead>
+      <tbody>
+        <tr><td>Bartlett</td><td>K² = 0.24917</td><td>4</td><td>0.9929</td><td><span class="pill pill-verde"> Varianzas homogéneas</span></td></tr>
+        <tr><td>Levene</td><td>F = 0.072</td><td>4, 45</td><td>0.9902</td><td><span class="pill pill-verde"> Varianzas homogéneas</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="box box-verde"><strong>Conclusión homocedasticidad:</strong> p-valores muy superiores a 0.05. Las varianzas de los residuales son homogéneas entre todos los tratamientos. Supuesto cumplido.</div>
+<p>
+  <strong>Prueba de Bartlett:</strong>
+
+  <br>• p = 0.9929 &gt; 0.05
+
+  <br>• No existen diferencias significativas entre 
+  las varianzas de los tratamientos, cumpliéndose 
+  el supuesto de homogeneidad de varianzas 
+  (homocedasticidad).
+
+  <br><br>
+</p>
+  <!-- INDEPENDENCIA -->
+  <h3>5.6 · Independencia de Errores</h3>
+  <div>
+    <div class="img-placeholder">
+      <img 
+          src="img/independenciaerr.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 90%; border-radius: 12px;"x|
+        >
+      </div>
+      <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>Independencia de Errores</strong><br><br>
+
+  Este análisis permite verificar si los residuales del modelo 
+  presentan independencia entre las observaciones a lo largo 
+  del orden de corrida.
+  
+  <br><br>
+
+        <strong>Se observa que:</strong>
+
+        <br>• Los residuales se dispersan aleatoriamente alrededor 
+        de la línea roja (y = 0) a lo largo de las 50 observaciones.
+
+        <br>• No se detecta ningún patrón sistemático, tendencia 
+        ni comportamiento cíclico en el gráfico.
+
+        <br>• Los valores positivos y negativos alternan de manera 
+        irregular, sin agrupamientos definidos por zonas.
+
+        <br>• Existen algunos puntos alejados (~ -2.3 y ~ 1.2), 
+        aunque aparecen de forma aislada y no sistemática.
+
+        <br><br>
+
+        <strong>Conclusión:</strong>
+
+        <br>El supuesto de independencia de errores se cumple 
+        satisfactoriamente. La dispersión aleatoria de los 
+        residuales a lo largo del orden de corrida confirma 
+        que las observaciones no están correlacionadas entre sí, 
+        validando la aplicación del ANOVA bajo un Diseño 
+        Completamente al Azar (DCA).
+
+        <br><br>
+
+        Se recomienda complementar este análisis con la prueba 
+        de Durbin-Watson para confirmar formalmente la ausencia 
+        de autocorrelación.
+      </p>
+    </div>
+  <div class="tabla-wrap" style="margin-top:16px">
+    <table>
+      <thead><tr><th>Prueba</th><th>Estadístico</th><th>p-valor</th><th>Hipótesis alternativa</th><th>Conclusión</th></tr></thead>
+      <tbody>
+        <tr><td>Durbin-Watson</td><td>DW = 2.0448</td><td>0.3367</td><td>Autocorrelación &gt; 0</td><td><span class="pill pill-verde"> Sin autocorrelación</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="box box-verde"><strong>Conclusión independencia:</strong> DW ≈ 2 y p = 0.337 &gt; 0.05. No hay evidencia de autocorrelación en los errores. Supuesto de independencia cumplido.</div>
+  <!-- RESUMEN SUPUESTOS -->
+  <h3 style="margin-top:30px">Resumen de Verificación de Supuestos</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Supuesto</th><th>Prueba(s)</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>Normalidad de residuales</td><td>Shapiro-Wilk, CvM, AD, Lilliefors, SF</td><td><span class="pill pill-verde"> Cumplido</span></td></tr>
+        <tr><td>Homogeneidad de varianzas</td><td>Bartlett, Levene</td><td><span class="pill pill-verde"> Cumplido</span></td></tr>
+        <tr><td>Independencia de errores</td><td>Durbin-Watson</td><td><span class="pill pill-verde"> Cumplido</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="box box-dorado"><strong>Todos los supuestos del modelo DCA son satisfechos.</strong> Los resultados del ANVA y las pruebas de comparación múltiple son válidos e interpretables.</div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     COMPARACIONES MÚLTIPLES
+═══════════════════════════════════════════ -->
+<section class="seccion" id="comparaciones">
+  <div class="seccion-label">Sección 06</div>
+  <h2>Pruebas de Comparaciones Múltiples</h2>
+  <div class="sep"></div>
+  <p style="color:var(--gris); margin-bottom:24px;">Variable de referencia: <strong>Ganancia de Peso (kg)</strong>. CME = 0.7133 · Df error = 45 · Media general = 7.85 kg · CV = 10.76%</p>
+
+  <!-- PRUEBA t SIN AJUSTE -->
+  <h3>Prueba t pareada (sin ajuste) – p-valores</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Comparación</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th></tr></thead>
+      <tbody>
+        <tr><td><strong>T2</strong></td><td>0.00010 ***</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td><strong>T3</strong></td><td>9.7e-12 ***</td><td>1.6e-05 ***</td><td>—</td><td>—</td></tr>
+        <tr><td><strong>T4</strong></td><td>5.8e-14 ***</td><td>6.6e-08 ***</td><td>0.11045 ns</td><td>—</td></tr>
+        <tr><td><strong>T5</strong></td><td>1.0e-08 ***</td><td>0.00883 **</td><td>0.04265 *</td><td>0.00056 ***</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>Comparaciones Pareadas (t-test con SD agrupada) – Ganancia de Peso</strong><br><br>
+
+  Esta tabla presenta los p-valores obtenidos en las 
+  comparaciones entre todos los pares de tratamientos, 
+  utilizando el método LSD de Fisher sin ajuste de p-valor.
+  
+  <br><br>
+
+  <strong>Interpretación clave:</strong>
+
+  <br>• El tratamiento T1 (Control) difiere significativamente 
+  de todos los demás tratamientos, confirmando el efecto 
+  positivo de la suplementación sobre la ganancia de peso.
+
+  <br>• La comparación entre T3 y T4 es el único par no 
+  significativo (p = 0.110), indicando que Moringa y 
+  Soya Fermentada generan respuestas estadísticamente similares.
+
+  <br>• El tratamiento T4 supera significativamente a T2 y T5, 
+  consolidándose como el tratamiento de mayor rendimiento.
+
+  <br>• Los tratamientos T3 y T5 presentan diferencias 
+  significativas entre sí (p = 0.043), siendo T3 el superior.
+
+  <br><br>
+
+  <strong>Conclusión:</strong>
+
+  <br>Con excepción de la comparación T3–T4, todos los 
+  tratamientos presentan diferencias significativas entre sí. 
+  El ranking estadísticamente soportado es:
+
+  <br><br>
+
+  <strong>T4 ≈ T3 &gt; T5 &gt; T2 &gt; T1</strong>
+
+  <br><br>
+
+  donde T4 y T3 comparten el primer nivel de desempeño 
+  al no mostrar diferencias estadísticas significativas 
+  entre ellos.
+</p>
+  </div>
+
+  <!-- LSD -->
+  <h3>LSD – Diferencia Mínima Significativa</h3>
+  <div class="box box-dorado">Valor crítico de t = 2.014103 · α = 0.05</div>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Comparación</th><th>Diferencia</th><th>p-valor</th><th>Sig.</th><th>IC 2.5%</th><th>IC 97.5%</th></tr></thead>
+      <tbody>
+        <tr><td>T1 – T2</td><td>-1.608</td><td>0.0001</td><td class="sig3">***</td><td>-2.369</td><td>-0.847</td></tr>
+        <tr><td>T1 – T3</td><td>-3.430</td><td>0.0000</td><td class="sig3">***</td><td>-4.191</td><td>-2.669</td></tr>
+        <tr><td>T1 – T4</td><td>-4.045</td><td>0.0000</td><td class="sig3">***</td><td>-4.806</td><td>-3.284</td></tr>
+        <tr><td>T1 – T5</td><td>-2.642</td><td>0.0000</td><td class="sig3">***</td><td>-3.403</td><td>-1.881</td></tr>
+        <tr><td>T2 – T3</td><td>-1.822</td><td>0.0000</td><td class="sig3">***</td><td>-2.583</td><td>-1.061</td></tr>
+        <tr><td>T2 – T4</td><td>-2.437</td><td>0.0000</td><td class="sig3">***</td><td>-3.198</td><td>-1.676</td></tr>
+        <tr><td>T2 – T5</td><td>-1.034</td><td>0.0088</td><td class="sig">**</td><td>-1.795</td><td>-0.273</td></tr>
+        <tr><td>T3 – T4</td><td>-0.615</td><td>0.1104</td><td>ns</td><td>-1.376</td><td>+0.146</td></tr>
+        <tr><td>T3 – T5</td><td>+0.788</td><td>0.0426</td><td class="sig">*</td><td>+0.027</td><td>+1.549</td></tr>
+        <tr><td>T4 – T5</td><td>+1.403</td><td>0.0006</td><td class="sig3">***</td><td>+0.642</td><td>+2.164</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>Interpretación: Prueba LSD de Fisher – Ganancia de Peso (kg)</strong><br><br>
+
+  <strong>Parámetros del análisis:</strong>
+
+  <br>• α = 0.05
+
+  <br>• CME = 0.713
+
+  <br>• t crítico = 2.014
+
+  <br>• n = 10 por tratamiento
+
+  <br><br>
+
+  <strong>Interpretación clave:</strong>
+
+  <br>• El tratamiento T1 (Control) difiere significativamente 
+  de todos los demás tratamientos, siendo T4 el que presenta 
+  la mayor diferencia absoluta (+4.045 kg).
+
+  <br>• La comparación entre T3 y T4 es el único par no 
+  significativo (p = 0.110), con un intervalo que incluye 
+  el cero (-1.376 a 0.146), confirmando que Moringa y 
+  Soya Fermentada son estadísticamente equivalentes en 
+  ganancia de peso.
+
+  <br>• El tratamiento T4 supera significativamente a T2 
+  (+2.437 kg) y T5 (+1.403 kg).
+
+  <br>• El tratamiento T3 supera significativamente a T5 
+  (+0.788 kg), aunque con una significancia marginal 
+  (p = 0.043).
+
+  <br><br>
+
+  <strong>Conclusión:</strong>
+
+  <br>La prueba LSD confirma el siguiente ranking estadístico:
+
+  <br><br>
+
+  <strong>T4 ≈ T3 &gt; T5 &gt; T2 &gt; T1</strong>
+
+  <br><br>
+
+  donde Soya Fermentada y Moringa lideran la ganancia 
+  de peso sin presentar diferencias estadísticas entre sí, 
+  siendo ambas superiores al resto de tratamientos.
+
+  <br><br>
+
+  Todos los suplementos superaron significativamente 
+  al tratamiento Control, mientras que H. Lombriz 
+  presentó la menor ventaja diferencial.
+</p>
+  </div>
+
+  <!-- LSD GRÁFICOS -->
+  <h3>Gráficos LSD (barras y errores)</h3>
+  <div class="grid-2">
+    <div>
+      <div class="img-placeholder">
+        <img 
+          src="img/lsdgp.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 110%; border-radius: 12px;"
+        >
+        </div>
+        <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+          <strong>LSD - Ganancia de Peso (kg)</strong><br><br>
+
+          Este gráfico de barras con intervalos LSD 
+          (Least Significant Difference) muestra las medias 
+          de ganancia de peso por tratamiento y permite 
+          identificar diferencias estadísticamente significativas 
+          entre ellos.
+          
+          <br><br>
+
+          <strong>Se observa que:</strong>
+
+          <br>• Los tratamientos T4 y T3 presentan las mayores 
+          ganancias de peso, con intervalos LSD que no se 
+          solapan con T1, indicando diferencias significativas 
+          frente al tratamiento control.
+
+          <br>• El tratamiento T1 (Control) se encuentra claramente 
+          separado del resto, confirmando que todos los suplementos 
+          superaron significativamente al grupo sin suplementación.
+
+          <br>• Los intervalos LSD de T3, T4 y T5 presentan 
+          solapamiento entre sí, sugiriendo que las diferencias 
+          entre estos tratamientos podrían no ser estadísticamente 
+          significativas.
+
+          <br>• El tratamiento T2 ocupa una posición intermedia, 
+          mostrando posible solapamiento con T5 y T1.
+        </p>
+      </div>
+    <div>
+      <div class="img-placeholder">
+       <img 
+          src="img/lsderrores.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 110%; border-radius: 12px;"
+        >
+      </div>
+      <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+        <strong>Errores LSD - Ganancia de Peso (kg)</strong><br><br>
+
+        Este gráfico de medias con intervalos LSD permite 
+        visualizar la tendencia entre tratamientos y evaluar 
+        la significancia estadística mediante el solapamiento 
+        de intervalos.
+        
+        <br><br>
+
+        <strong>Se observa que:</strong>
+
+        <br>• Existe una tendencia ascendente desde T1 hasta T4, 
+        seguida de una ligera disminución en T5, formando una 
+        curva de rendimiento claramente definida.
+
+        <br><br>
+
+        <strong>Interpretación de solapamientos:</strong>
+
+        <br>• T1 vs T3, T4 y T5 → Los intervalos no se solapan, 
+        indicando diferencias estadísticamente significativas.
+
+        <br>• T1 vs T2 → Existe un leve solapamiento, por lo que 
+        la diferencia podría no ser estadísticamente significativa.
+
+        <br>• T3 vs T4 → Se observa un solapamiento considerable, 
+        sugiriendo ausencia de diferencias significativas entre ambos.
+
+        <br>• T4 vs T5 → Presentan un solapamiento parcial, indicando 
+        una diferencia marginal entre tratamientos.
+      </p>
+      </div>
+  </div>
+
+  <div class="box box-verde" style="margin-top:15px; line-height:1.6;">
+  <strong>Leyenda de grupos estadísticos:</strong><br><br>
+
+  Las letras <strong>a, b, c y d</strong> representan grupos formados 
+  por las pruebas de comparación múltiple (Duncan, Tukey, SNK y Scheffé).
+
+  <br><br>
+
+  • <strong>Tratamientos con la misma letra</strong> → No presentan 
+  diferencias estadísticas significativas entre sí.
+
+  <br>• <strong>Tratamientos con letras diferentes</strong> → Sí presentan 
+  diferencias estadísticas significativas.
+
+  <br>• <strong>Tratamientos con dos letras</strong> (ejemplo: ab o bc) → 
+  Indican similitud parcial con más de un grupo estadístico.
+
+  <br><br>
+
+  <strong>Interpretación general del experimento:</strong>
+
+  <br>• T4 y T3 conforman el grupo de mejor rendimiento 
+  productivo.
+
+  <br>• T5 presentó resultados intermedios.
+
+  <br>• T2 mostró menor desempeño respecto a los tratamientos 
+  superiores.
+
+  <br>• T1 (Control) obtuvo el rendimiento más bajo del experimento.
+</div>
+
+  <!-- DUNCAN -->
+  <h3>Duncan – Nueva Prueba de Rango Múltiple</h3>
+  <div class="box box-dorado">α = 0.05 · Df Error = 45 · Rangos críticos: 2 trat=0.7607 · 3 trat=0.7999 · 4 trat=0.8258 · 5 trat=0.8444</div>
+  <div class="tabla-wrap grupo-tabla">
+    <table>
+      <thead><tr><th>Trat</th><th>Suplemento</th><th>Media (kg)</th><th>SD</th><th>Min</th><th>Max</th><th>Grupo</th></tr></thead>
+      <tbody>
+        <tr><td>T4</td><td>Soya Ferm.</td><td>9.550</td><td>0.849</td><td>7.89</td><td>10.85</td><td><span class="letter-a">a</span></td></tr>
+        <tr><td>T3</td><td>Moringa</td><td>8.935</td><td>0.929</td><td>6.74</td><td>10.09</td><td><span class="letter-a">a</span></td></tr>
+        <tr><td>T5</td><td>Algas Min.</td><td>8.147</td><td>0.803</td><td>6.91</td><td>9.28</td><td><span class="letter-b">b</span></td></tr>
+        <tr><td>T2</td><td>H.Lombriz</td><td>7.113</td><td>0.806</td><td>6.13</td><td>8.37</td><td><span class="letter-c">c</span></td></tr>
+        <tr><td>T1</td><td>Control</td><td>5.505</td><td>0.830</td><td>3.92</td><td>6.79</td><td><span class="letter-d">d</span></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>Duncan – Nueva Prueba de Rango Múltiple</strong><br><br>
+
+  La prueba de Duncan agrupó a los tratamientos según 
+  su similitud estadística en ganancia de peso.
+
+  <br><br>
+
+  Los tratamientos T4 y T3 compartieron la misma letra 
+  (“a”), indicando que ambos tuvieron rendimientos similares 
+  y fueron los mejores tratamientos del experimento.
+
+  <br><br>
+
+  T5 se ubicó en un nivel intermedio, mientras que T2 y T1 
+  formaron grupos inferiores, siendo el Control el tratamiento 
+  con menor desempeño productivo.
+</p>
+  </div>
+
+  <!-- TUKEY -->
+  <h3>Tukey HSD (Honest Significant Difference)</h3>
+  <div class="box box-dorado">α = 0.05 · Valor crítico studentizado = 4.018417 · DMS = 1.073206</div>
+  <div class="tabla-wrap grupo-tabla">
+    <table>
+      <thead><tr><th>Trat</th><th>Suplemento</th><th>Media (kg)</th><th>Grupo</th></tr></thead>
+      <tbody>
+        <tr><td>T4</td><td>Soya Ferm.</td><td>9.550</td><td><span class="letter-a">a</span></td></tr>
+        <tr><td>T3</td><td>Moringa</td><td>8.935</td><td><span class="letter-a">a</span><span class="letter-b">b</span></td></tr>
+        <tr><td>T5</td><td>Algas Min.</td><td>8.147</td><td><span class="letter-b">b</span><span class="letter-c">c</span></td></tr>
+        <tr><td>T2</td><td>H.Lombriz</td><td>7.113</td><td><span class="letter-c">c</span></td></tr>
+        <tr><td>T1</td><td>Control</td><td>5.505</td><td><span class="letter-d">d</span></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>Tukey HSD (Honest Significant Difference)</strong><br><br>
+
+  La prueba de Tukey confirmó que T4 fue el tratamiento 
+  con mayor ganancia de peso, aunque T3 mostró un 
+  comportamiento muy cercano.
+
+  <br><br>
+
+  Las letras compartidas entre T3 y T4 indican que 
+  ambos tratamientos podrían no diferir significativamente 
+  entre sí.
+
+  <br><br>
+
+  T5 presentó un rendimiento intermedio, mientras que 
+  T2 y especialmente T1 registraron resultados inferiores 
+  en comparación con los demás tratamientos.
+</p>
+  </div>
+
+  <!-- SNK -->
+  <h3>SNK – Student-Newman-Keuls</h3>
+  <div class="box box-dorado">α = 0.05 · Rangos críticos: 2 trat=0.7607 · 3 trat=0.9154 · 4 trat=1.0076 · 5 trat=1.0732</div>
+  <div class="tabla-wrap grupo-tabla">
+    <table>
+      <thead><tr><th>Trat</th><th>Suplemento</th><th>Media (kg)</th><th>Grupo</th></tr></thead>
+      <tbody>
+        <tr><td>T4</td><td>Soya Ferm.</td><td>9.550</td><td><span class="letter-a">a</span></td></tr>
+        <tr><td>T3</td><td>Moringa</td><td>8.935</td><td><span class="letter-a">a</span></td></tr>
+        <tr><td>T5</td><td>Algas Min.</td><td>8.147</td><td><span class="letter-b">b</span></td></tr>
+        <tr><td>T2</td><td>H.Lombriz</td><td>7.113</td><td><span class="letter-c">c</span></td></tr>
+        <tr><td>T1</td><td>Control</td><td>5.505</td><td><span class="letter-d">d</span></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>SNK – Student-Newman-Keuls</strong><br><br>
+
+  La prueba SNK mostró una separación clara entre los 
+  tratamientos evaluados.
+
+  <br><br>
+
+  T4 y T3 formaron el grupo de mejor desempeño, indicando 
+  que ambos suplementos favorecieron de manera similar 
+  la ganancia de peso.
+
+  <br><br>
+
+  T5 presentó un efecto intermedio, mientras que T2 y T1 
+  obtuvieron menores resultados, siendo el Control el 
+  tratamiento menos eficiente.
+</p>
+  </div>
+
+  <!-- SCHEFFÉ -->
+  <h3>Scheffé</h3>
+  <div class="box box-dorado">α = 0.05 · F crítico = 2.578739 · Diferencia mínima significativa = 1.213045 · Scheffé = 3.211691</div>
+  <div class="tabla-wrap grupo-tabla">
+    <table>
+      <thead><tr><th>Trat</th><th>Suplemento</th><th>Media (kg)</th><th>Grupo</th></tr></thead>
+      <tbody>
+        <tr><td>T4</td><td>Soya Ferm.</td><td>9.550</td><td><span class="letter-a">a</span></td></tr>
+        <tr><td>T3</td><td>Moringa</td><td>8.935</td><td><span class="letter-a">a</span><span class="letter-b">b</span></td></tr>
+        <tr><td>T5</td><td>Algas Min.</td><td>8.147</td><td><span class="letter-b">b</span><span class="letter-c">c</span></td></tr>
+        <tr><td>T2</td><td>H.Lombriz</td><td>7.113</td><td><span class="letter-c">c</span></td></tr>
+        <tr><td>T1</td><td>Control</td><td>5.505</td><td><span class="letter-d">d</span></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>Scheffé</strong><br><br>
+
+  La prueba de Scheffé confirmó que T4 y T3 fueron los 
+  tratamientos más destacados del experimento.
+
+  <br><br>
+
+  La presencia de letras compartidas indica que algunos 
+  tratamientos presentan comportamientos similares, 
+  especialmente entre T3 y T4.
+
+  <br><br>
+
+  T5 mostró un rendimiento intermedio, mientras que T2 
+  y T1 quedaron en los niveles más bajos de ganancia 
+  de peso.
+</p>
+  </div>
+
+  <!-- DUNNETT -->
+  <h3>Dunnett – Comparación vs T1 (Control)</h3>
+  <div class="box box-dorado">Cuantil = 2.5301 · IC familia al 95% · Método: single-step</div>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Hipótesis</th><th>Estimado</th><th>Std. Error</th><th>t value</th><th>p-valor</th><th>IC lwr</th><th>IC upr</th></tr></thead>
+      <tbody>
+        <tr><td>T2 – T1 = 0</td><td>1.6080</td><td>0.3777</td><td>4.257</td><td>0.000369 ***</td><td>0.6524</td><td>2.5636</td></tr>
+        <tr><td>T3 – T1 = 0</td><td>3.4300</td><td>0.3777</td><td>9.081</td><td>&lt; 1e-04 ***</td><td>2.4744</td><td>4.3856</td></tr>
+        <tr><td>T4 – T1 = 0</td><td>4.0450</td><td>0.3777</td><td>10.710</td><td>&lt; 1e-04 ***</td><td>3.0894</td><td>5.0006</td></tr>
+        <tr><td>T5 – T1 = 0</td><td>2.6420</td><td>0.3777</td><td>6.995</td><td>&lt; 1e-04 ***</td><td>1.6864</td><td>3.5976</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>Dunnett – Comparación vs T1 (Control)</strong><br><br>
+
+  La prueba de Dunnett comparó directamente cada 
+  suplemento frente al tratamiento Control (T1).
+
+  <br><br>
+
+  Todos los tratamientos suplementados superaron 
+  significativamente al grupo Control, demostrando 
+  que la suplementación mejoró la ganancia de peso 
+  de los bovinos.
+
+  <br><br>
+
+  El tratamiento T4 presentó la mayor diferencia 
+  positiva frente al Control, posicionándose como 
+  el suplemento más efectivo del experimento.
+</p>
+  </div>
+  <div class="box box-verde">Todos los suplementos superan significativamente al Control (T1) en ganancia de peso (p &lt; 0.001).</div>
+
+  <!-- GRÁFICO DUNNETT -->
+  <div>
+    <div class="img-placeholder">
+      <img 
+          src="img/dunnet.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 100%; border-radius: 12px;"
+        >
+      </div>
+      <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+        <strong>Prueba de Dunnett - Ganancia de Peso (kg)</strong><br><br>
+
+        La prueba de Dunnett compara cada tratamiento 
+        directamente contra el Control (T1). Si el intervalo 
+        de confianza no incluye el cero, la diferencia se 
+        considera estadísticamente significativa.
+        
+        <br><br>
+
+        <strong>Regla de interpretación:</strong>
+
+        <br>• Todo intervalo que no cruce el valor 0 en el eje X 
+        indica diferencia significativa respecto al tratamiento 
+        Control (T1).
+
+        <br><br>
+
+        <strong>Interpretación clave:</strong>
+
+        <br>• Los tratamientos T3, T4 y T5 superan significativamente 
+        al Control, ya que sus intervalos se encuentran completamente 
+        desplazados hacia la derecha del cero.
+
+        <br>• El tratamiento T4 (Soya Fermentada) presenta la mayor 
+        diferencia respecto a T1 (~4 kg adicionales), mostrando el 
+        intervalo más alejado hacia la derecha y posicionándose como 
+        el suplemento más efectivo.
+
+        <br>• El tratamiento T2 (H. Lombriz) muestra una diferencia 
+        positiva, aunque su intervalo se encuentra más cercano al 
+        límite de significancia, indicando un menor impacto diferencial 
+        respecto al Control.
+      </p>
+    </div>
+
+  <!-- RESUMEN COMPARACIONES -->
+  <h3 style="margin-top:30px">Resumen de Agrupaciones por Prueba</h3>
+  <div class="tabla-wrap grupo-tabla">
+    <table>
+      <thead><tr><th>Trat</th><th>Media</th><th>LSD</th><th>Duncan</th><th>Tukey</th><th>SNK</th><th>Scheffé</th></tr></thead>
+      <tbody>
+        <tr><td>T4</td><td>9.550</td><td><span class="letter-a">a</span></td><td><span class="letter-a">a</span></td><td><span class="letter-a">a</span></td><td><span class="letter-a">a</span></td><td><span class="letter-a">a</span></td></tr>
+        <tr><td>T3</td><td>8.935</td><td><span class="letter-a">a</span></td><td><span class="letter-a">a</span></td><td><span class="letter-a">a</span><span class="letter-b">b</span></td><td><span class="letter-a">a</span></td><td><span class="letter-a">a</span><span class="letter-b">b</span></td></tr>
+        <tr><td>T5</td><td>8.147</td><td><span class="letter-b">b</span></td><td><span class="letter-b">b</span></td><td><span class="letter-b">b</span><span class="letter-c">c</span></td><td><span class="letter-b">b</span></td><td><span class="letter-b">b</span><span class="letter-c">c</span></td></tr>
+        <tr><td>T2</td><td>7.113</td><td><span class="letter-c">c</span></td><td><span class="letter-c">c</span></td><td><span class="letter-c">c</span></td><td><span class="letter-c">c</span></td><td><span class="letter-c">c</span></td></tr>
+        <tr><td>T1</td><td>5.505</td><td><span class="letter-d">d</span></td><td><span class="letter-d">d</span></td><td><span class="letter-d">d</span></td><td><span class="letter-d">d</span></td><td><span class="letter-d">d</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>Resumen de Agrupaciones por Prueba</strong><br><br>
+
+  Las letras mostradas en la tabla representan grupos 
+  estadísticos obtenidos mediante diferentes pruebas 
+  de comparación múltiple.
+
+  <br><br>
+
+  Los tratamientos que comparten la misma letra no 
+  presentan diferencias significativas entre sí, mientras 
+  que aquellos con letras distintas sí muestran diferencias 
+  en su rendimiento.
+
+  <br><br>
+
+  En todas las pruebas realizadas, T4 y T3 se ubicaron 
+  dentro de los grupos superiores, indicando que fueron 
+  los tratamientos con mejor desempeño en ganancia de peso.
+
+  <br><br>
+
+  T5 presentó un rendimiento intermedio, mientras que 
+  T2 mostró resultados menores y T1 (Control) quedó 
+  claramente separado como el tratamiento de peor desempeño.
+
+  <br><br>
+
+  De manera general, el análisis confirma el siguiente 
+  orden de rendimiento:
+
+  <br><br>
+
+  <strong>T4 ≈ T3 &gt; T5 &gt; T2 &gt; T1</strong>
+</p>
+</section>
+
+<!-- ══════════════════════════════════════════
+     MEDIAS CON INTERVALOS DE CONFIANZA
+═══════════════════════════════════════════ -->
+<section class="seccion" id="medias">
+  <div class="seccion-label">Sección 07</div>
+  <h2>Gráficos de Medias e Intervalos de Confianza 95%</h2>
+  <div class="sep"></div>
+  <p style="color:var(--gris); margin-bottom:24px;">Generados con <code>plotmeans()</code> del paquete <em>gplots</em>. Cada punto representa la media por tratamiento; las líneas verticales representan el IC 95%.</p>
+ 
+  <div class="grid-2">
+    <div>
+      <div class="img-placeholder">
+        <img 
+          src="img/mediasgp.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 110%; border-radius: 12px;"
+        >
+         </div>
+         <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>— Ganancia de Peso (kg)</strong><br><br>
+
+  Los tratamientos suplementados mejoraron claramente 
+  la ganancia de peso respecto al grupo Control. 
+  El tratamiento T4 presentó el mejor rendimiento, 
+  seguido muy de cerca por T3. 
+
+  <br><br>
+
+  En general, los suplementos ayudaron a que los animales 
+  aumentaran más peso y mostraran un mejor desempeño productivo.
+</p>
+      </div>
+    <div>
+      <div class="img-placeholder">
+        <img 
+          src="img/mediasca.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 110%; border-radius: 12px;"
+        >
+       </div>
+       <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>— Consumo de Alimento (kg/d)</strong><br><br>
+
+  Los animales que recibieron suplementos consumieron 
+  más alimento que el grupo Control. 
+
+  <br><br>
+
+  El tratamiento T4 mostró el mayor consumo, indicando 
+  una mejor aceptación y aprovechamiento de la dieta. 
+  En general, todos los suplementos favorecieron el 
+  consumo voluntario de alimento.
+</p>
+      </div>
+    <div>
+      <div class="img-placeholder">
+        <img 
+          src="img/mediascaa.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 110%; border-radius: 12px;"
+        >
+        </div>
+        <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong> — Conversión Alimenticia</strong><br><br>
+
+  Los tratamientos T3 y T4 lograron una mejor eficiencia 
+  alimenticia, lo que significa que los animales necesitaron 
+  menos alimento para ganar peso.
+
+  <br><br>
+
+  El grupo Control presentó el menor rendimiento, mientras 
+  que T4 destacó como el tratamiento más eficiente en el 
+  aprovechamiento del alimento.
+</p>
+      </div>
+    <div>
+      <div class="img-placeholder">
+        <img 
+          src="img/mediasac.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 110%; border-radius: 12px;"
+        >
+       </div>
+       <p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>— Altura a la Cruz (cm)</strong><br><br>
+
+  Los suplementos favorecieron el crecimiento corporal 
+  de los animales, observándose mayores alturas en los 
+  tratamientos suplementados.
+
+  <br><br>
+
+  El tratamiento T4 presentó el mayor desarrollo en altura, 
+  indicando un efecto positivo sobre el crecimiento estructural 
+  y físico de los bovinos.
+</p>
+      </div>
+  </div>
+  <div>
+    <div class="img-placeholder">
+      <img 
+          src="img/mediaspt.jpeg" 
+          alt="Histograma de Residuales"
+          style="width: 60%; border-radius: 12px;"
+        >
+      </div>
+<p style="font-size:13px; color:var(--gris); margin-top:6px; line-height:1.6;">
+  <strong>— Perímetro Torácico (cm)</strong><br><br>
+
+  Los animales suplementados desarrollaron un mayor 
+  perímetro torácico en comparación con el grupo Control.
+
+  <br><br>
+
+  El tratamiento T4 mostró el mejor desarrollo corporal, 
+  reflejando una mayor capacidad muscular y mejor condición 
+  física general de los bovinos.
+</p>
+    </div>
+</section>
+<!-- ══════════════════════════════════════════
+     CONCLUSIONES
+═══════════════════════════════════════════ -->
+<section class="seccion" id="conclusiones">
+  <div class="seccion-label">Sección 08</div>
+  <h2>Conclusiones</h2>
+  <div class="sep"></div>
+
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Variable</th><th>F</th><th>p-valor</th><th>Mejor tratamiento</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Ganancia de Peso</td><td>35.74</td><td>1.94e-13 ***</td><td>T4 Soya Ferm. (9.550 kg)</td></tr>
+        <tr><td>2</td><td>Consumo de Alimento</td><td>19.16</td><td>2.92e-09 ***</td><td>T4 Soya Ferm. (10.285 kg/d)</td></tr>
+        <tr><td>3</td><td>Conversión Alimenticia</td><td>41.12</td><td>1.75e-14 ***</td><td>T4 Soya Ferm. (2.134 – más eficiente)</td></tr>
+        <tr><td>4</td><td>Altura a la Cruz</td><td>23.88</td><td>1.22e-10 ***</td><td>T4 Soya Ferm. (118.44 cm)</td></tr>
+        <tr><td>5</td><td>Perímetro Torácico</td><td>29.69</td><td>4.13e-12 ***</td><td>T4 Soya Ferm. (169.39 cm)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-2" style="margin-top:24px">
+    <div class="box box-verde">
+      <strong>1.</strong> El tipo de suplemento tuvo efecto altamente significativo (p &lt; 0.001) sobre las cinco variables respuesta evaluadas.
+    </div>
+    <div class="box box-verde">
+      <strong>2.</strong> T4 (Soya Fermentada) fue el tratamiento más destacado en todas las variables, con los mayores valores productivos y morfométricos.
+    </div>
+    <div class="box box-verde">
+      <strong>3.</strong> T3 (Moringa) fue estadísticamente similar a T4 en ganancia de peso según Duncan y SNK, siendo una alternativa competitiva.
+    </div>
+    <div class="box box-verde">
+      <strong>4.</strong> T5 (Algas Minerales) y T2 (Harina de Lombriz) superaron al Control, pero con menor eficiencia que T3 y T4.
+    </div>
+    <div class="box box-verde">
+      <strong>5.</strong> T1 (Control) presentó los menores valores en todas las variables, confirmando que la suplementación mejora el desempeño productivo.
+    </div>
+    <div class="box box-dorado">
+      <strong>6.</strong> Todos los supuestos del DCA (normalidad, homocedasticidad, independencia) fueron verificados y cumplidos, validando el análisis estadístico.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Análisis estadístico · <strong>DCA – Suplementos Alimenticios en Bovinos</strong> · Software: R Statistical Computing · paquetes: agricolae · car · lmtest · multcomp · nortest · gplots · dplyr
+</footer>
+
+</body>
+</html>
